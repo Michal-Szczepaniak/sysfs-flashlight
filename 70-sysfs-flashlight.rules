@@ -1,0 +1,2 @@
+# Let the session (defaultuser is in "video") switch the torch.
+ACTION=="add", SUBSYSTEM=="leds", KERNEL=="white:flash", RUN+="/bin/chgrp video /sys%p/brightness", RUN+="/bin/chmod 0664 /sys%p/brightness"

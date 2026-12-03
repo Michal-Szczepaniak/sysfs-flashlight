@@ -14,7 +14,7 @@ Conflicts:  droidmedia-flashlight
 
 %description
 Provides org.sailfish.flashlight.provider on the session bus and switches the
-torch through /sys/kernel/debug/ledflash. Replaces droidmedia-flashlight,
+torch through /sys/class/leds/white:flash. Replaces droidmedia-flashlight,
 which goes through the Android camera stack.
 
 %prep
@@ -26,13 +26,13 @@ which goes through the Android camera stack.
 install -D -m 755 sysfs-flashlight %{buildroot}%{_bindir}/sysfs-flashlight
 install -D -m 644 org.sailfish.flashlight.provider.service \
     %{buildroot}%{_datadir}/dbus-1/services/org.sailfish.flashlight.provider.service
-install -D -m 644 sysfs-flashlight.tmpfiles \
-    %{buildroot}%{_tmpfilesdir}/sysfs-flashlight.conf
+install -D -m 644 70-sysfs-flashlight.rules \
+    %{buildroot}/lib/udev/rules.d/70-sysfs-flashlight.rules
 
 %post
-systemd-tmpfiles --create %{_tmpfilesdir}/sysfs-flashlight.conf || :
+udevadm trigger -c add -s leds || :
 
 %files
 %{_bindir}/sysfs-flashlight
 %{_datadir}/dbus-1/services/org.sailfish.flashlight.provider.service
-%{_tmpfilesdir}/sysfs-flashlight.conf
+/lib/udev/rules.d/70-sysfs-flashlight.rules
